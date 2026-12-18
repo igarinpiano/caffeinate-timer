@@ -1,0 +1,16 @@
+# The actions are pinned to commits: this moves the pins (and the version
+# comments next to them) when new versions come out. All updates come
+# together in one pull request a week. A version is proposed only after it
+# has been out for a week, so a hijacked release is usually pulled before
+# it reaches this repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
